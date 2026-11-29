@@ -1,129 +1,187 @@
-# Katomaran Visitor Counter
+<!-- ═══════════════ 3D ANIMATED HEADER ═══════════════ -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=venom&height=260&color=gradient&customColorList=12,14,18,24&text=Katomaran&fontSize=80&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Visitor%20Counter%20%E2%80%A2%20Face-Based%20Unique%20Visitor%20Analytics&descSize=20&descAlignY=62&stroke=ffffff&strokeWidth=1" alt="Katomaran Visitor Counter banner" width="100%"/>
+</p>
 
-## Overview
+<p align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=A855F7&center=true&vCenter=true&width=700&lines=Detect+%E2%86%92+Track+%E2%86%92+Recognize+%E2%86%92+Count;Entry+%26+Exit+events+for+every+unique+face;100%25+CPU+%E2%80%A2+ONNX+Runtime+%E2%80%A2+24+FPS" alt="Typing animation"/>
+  </a>
+</p>
 
-Counts unique visitors in a video file or a live RTSP stream by their faces, and logs when each one enters and leaves. Each frame goes through a pipeline:
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%20|%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/ONNX_Runtime-005CED?style=for-the-badge&logo=onnx&logoColor=white" />
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+</p>
 
-- **Face detection** – YOLOv8n-face (ONNX) with 5 landmarks
-- **Tracking** – IoU‑based tracker
-- **Alignment** – quality assessment and cropping
-- **Embedding** – ArcFace (InsightFace `w600k_mbf`)
-- **Recognition** – cosine similarity matching against a SQLite gallery
-- **Visitor registration** – new faces are added to the gallery
-- **Event generation** – entry/exit timestamps are emitted
-
-All processing runs on the CPU with **ONNX Runtime** and **OpenCV**.
+<p align="center">
+  <img src="https://img.shields.io/badge/FPS-24.2-ff6b6b?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Speed--up-3.6×-f59e0b?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Runs%20on-CPU%20only-10b981?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Hackathon-Katomaran-a855f7?style=for-the-badge" />
+</p>
 
 ---
 
-## Architecture Diagram
+## 🎬 Demo Video
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=_uTkZd-xSMI" target="_blank">
+    <img src="https://img.youtube.com/vi/_uTkZd-xSMI/maxresdefault.jpg" alt="Watch the Katomaran Visitor Counter demo on YouTube" width="720" style="border-radius:12px;"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=_uTkZd-xSMI">
+    <img src="https://img.shields.io/badge/▶%20Watch%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" />
+  </a>
+</p>
+
+---
+
+## ✨ Overview
+
+**Katomaran Visitor Counter** counts **unique visitors** in a video file or a live **RTSP** stream using their faces, and logs exactly when each person **enters** and **leaves**.
+
+<table align="center">
+  <tr>
+    <td align="center">🔍<br/><b>Face Detection</b><br/><sub>YOLOv8n-face (ONNX)<br/>+ 5 landmarks</sub></td>
+    <td align="center">🎯<br/><b>Tracking</b><br/><sub>IoU-based tracker</sub></td>
+    <td align="center">📐<br/><b>Alignment</b><br/><sub>Quality check<br/>& cropping</sub></td>
+  </tr>
+  <tr>
+    <td align="center">🧬<br/><b>Embedding</b><br/><sub>ArcFace<br/>InsightFace w600k_mbf</sub></td>
+    <td align="center">🧠<br/><b>Recognition</b><br/><sub>Cosine similarity vs.<br/>SQLite gallery</sub></td>
+    <td align="center">📝<br/><b>Events</b><br/><sub>Visitor registration +<br/>entry/exit timestamps</sub></td>
+  </tr>
+</table>
+
+> ⚡ Everything runs on the **CPU** with **ONNX Runtime** and **OpenCV**. No GPU needed.
+
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TD
-    subgraph Frontend[React Frontend]
+    subgraph Frontend["🎨 React Frontend"]
         FE[UI Components]
         API[API Service]
     end
-    subgraph Backend[FastAPI Backend]
+    subgraph Backend["⚙️ FastAPI Backend"]
         BE[Job Scheduler]
         PROC[run.py Subprocess]
-        DB[SQLite DB]
+        DB[(SQLite DB)]
         MET[metrics.json]
         LOG[logs/]
     end
-    subgraph Pipeline[AI Pipeline]
+    subgraph Pipeline["🤖 AI Pipeline"]
         DET[YOLO Detector]
         TRK[Tracker]
         ALN[Alignment]
         REC[ArcFace Recognizer]
         STORE[Store Service]
     end
-    FE -->|calls| API
-    API --> BE
-    BE -->|spawns| PROC
-    PROC --> DET
-    DET --> TRK
-    TRK --> ALN
-    ALN --> REC
-    REC --> STORE
+    FE -->|calls| API --> BE
+    BE -->|spawns| PROC --> DET --> TRK --> ALN --> REC --> STORE
     STORE --> DB
     STORE --> MET
     STORE --> LOG
+
+    classDef fe fill:#61DAFB,stroke:#0b7285,color:#000,stroke-width:2px;
+    classDef be fill:#10b981,stroke:#065f46,color:#fff,stroke-width:2px;
+    classDef ai fill:#a855f7,stroke:#581c87,color:#fff,stroke-width:2px;
+    class FE,API fe;
+    class BE,PROC,DB,MET,LOG be;
+    class DET,TRK,ALN,REC,STORE ai;
 ```
 
 ---
 
-## Tech Stack
+## 🧰 Tech Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,vite,tailwind,python,fastapi,opencv,sqlite,nodejs,windows&perline=9" alt="Tech stack icons"/>
+</p>
 
 | Layer | Technology |
-|-------|------------|
-| **Frontend** | React 18, Vite, Tailwind CSS |
-| **Backend** | FastAPI, Uvicorn |
-| **AI Pipeline** | Python 3.11+, ONNX Runtime, OpenCV, NumPy |
-| **Database** | SQLite (visitors.db) |
-| **Models** | YOLOv8n‑face (ONNX), InsightFace `w600k_mbf` (ONNX) |
-| **Packaging** | pip, requirements.txt |
+|:------|:-----------|
+| 🎨 **Frontend** | React 18 · Vite · Tailwind CSS |
+| ⚙️ **Backend** | FastAPI · Uvicorn |
+| 🤖 **AI Pipeline** | Python 3.11+ · ONNX Runtime · OpenCV · NumPy |
+| 🗄️ **Database** | SQLite (`visitors.db`) |
+| 🧬 **Models** | YOLOv8n-face (ONNX) · InsightFace `w600k_mbf` (ONNX) |
+| 📦 **Packaging** | pip · `requirements.txt` |
 
 ---
 
-## System Requirements
+## 📋 System Requirements
 
-- Windows 11 (64‑bit) – development & evaluation were performed on this OS.
-- Python 3.11 or 3.12 (64‑bit).
-- Node.js ≥ 18 (for the React dev server).
-- At least **8 GB** free RAM (peak memory ≈ 1.9 GB during benchmark).
-- `ffmpeg` on `PATH` (required by `eval.py` for video concatenation).
+- 🪟 **Windows 11 (64-bit)**: development & evaluation were performed on this OS
+- 🐍 **Python 3.11 or 3.12** (64-bit)
+- 🟢 **Node.js ≥ 18** (for the React dev server)
+- 💾 **8 GB** free RAM (peak ≈ 1.9 GB during benchmark)
+- 🎞️ **`ffmpeg`** on `PATH` (required by `eval.py` for video concatenation)
 
 ---
 
-## Installation
+## 🚀 Installation
 
 ```bash
-# Clone the repository (if not already)
+# Clone the repository
 git clone <repo-url>
 cd Katomaran
 
 # Python environment
 python -m venv .venv
-# Windows activation
-.venv\Scripts\activate
-# Install Python dependencies
+.venv\Scripts\activate          # Windows
 pip install -r requirements.txt
 
-# Download ONNX model files (hash‑checked)
+# Download ONNX models (hash-checked)
 python scripts/download_models.py
 ```
 
-### Frontend setup (React)
+<details>
+<summary><b>🎨 Frontend setup (React)</b></summary>
 
 ```bash
 cd ui/frontend
-npm install   # installs Vite, React, Tailwind, etc.
+npm install
+```
+</details>
+
+---
+
+## ▶️ Running the Full Stack
+
+**1️⃣ Start the FastAPI backend**
+```powershell
+cd ui/backend
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
----
+**2️⃣ Start the React dev server** (new terminal)
+```bash
+cd ui/frontend
+npm run dev
+```
 
-## Running the Full Stack
+**3️⃣ Open the app**
 
-1. **Start the FastAPI backend** (from the project root or `ui/backend`).
-   ```powershell
-   cd ui/backend
-   ..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-   ```
-2. **Start the React dev server** in a second terminal:
-   ```bash
-   cd ui/frontend
-   npm run dev
-   ```
-3. Open a browser at `http://127.0.0.1:5173`.
-   - The UI shows a job submission form, live job list, log viewer, and visitor statistics.
-   - API docs are available at `http://127.0.0.1:8000/docs` (Swagger UI).
+| Service | URL |
+|:--------|:----|
+| 🖥️ Web UI | http://127.0.0.1:5173 |
+| 📚 API Docs (Swagger) | http://127.0.0.1:8000/docs |
+
+The UI gives you a job submission form, live job list, log viewer and visitor statistics.
 
 ---
 
-## CLI Usage (Standalone Pipeline)
-
-The core processing entry point is `run.py`.
+## 💻 CLI Usage (Standalone Pipeline)
 
 ```bash
 python run.py \
@@ -132,11 +190,11 @@ python run.py \
     --out output/video_sample1/
 ```
 
-- `--source` can be a local video file **or** an `rtsp://` stream URL.
-- `--out` is the directory where all artifacts (metrics, events, crops, SQLite DB) are written.
-- The process writes `metrics.json` on graceful termination (Ctrl+C or SIGTERM).
+- `--source`: local video file **or** an `rtsp://` stream URL
+- `--out`: directory for all artifacts (metrics, events, crops, SQLite DB)
+- `metrics.json` is written on graceful termination (Ctrl+C or SIGTERM)
 
-### Evaluation (Scorecard)
+### 📊 Evaluation (Scorecard)
 
 ```bash
 python eval.py \
@@ -145,94 +203,109 @@ python eval.py \
     --out evaluation/video_sample1/
 ```
 
-`eval.py` runs `run.py` as a subprocess, measures wall‑time, FPS, CPU usage, memory, and validates output consistency. The resulting `scorecard.json` (and human‑readable `scorecard.txt`) are stored in the `--out` directory.
+`eval.py` runs `run.py` as a subprocess, measures wall-time, FPS, CPU usage and memory, and validates output consistency. Results are saved as `scorecard.json` and `scorecard.txt`.
 
 ---
 
-## Configuration (`config_final_candidate.json`)
+## ⚙️ Configuration
+
+<details>
+<summary><b>Click to expand <code>config_final_candidate.json</code> keys</b></summary>
 
 | Key | Meaning |
-|-----|---------|
-| `detection_frame_skip` | Run detection on every N‑th frame (1 = every frame) |
+|:----|:--------|
+| `detection_frame_skip` | Run detection on every N-th frame (1 = every frame) |
 | `det_input_size` | Detector input size in pixels (multiple of 32) |
 | `det_conf` | Minimum detector confidence |
 | `min_face_px` | Minimum face size (short side) to keep |
 | `track_max_age_s` | Seconds a track lives without a matching detection |
 | `match_threshold` | Cosine similarity threshold for identity matching |
-| `registration_min_quality` | Minimum crop quality (0‑1) for new visitor registration |
+| `registration_min_quality` | Minimum crop quality (0–1) for new visitor registration |
 | `exit_grace_s` | Grace period before emitting an exit event |
-| `num_threads` | Recognizer/OpenCV thread count (final config = 2) |
-| `detector_intra_op_threads` | Detector ONNX Runtime intra‑op threads (final config = 4) |
+| `num_threads` | Recognizer/OpenCV thread count (final = 2) |
+| `detector_intra_op_threads` | Detector ONNX Runtime intra-op threads (final = 4) |
 | `models` | Relative paths to `yolov8n-face.onnx` and `w600k_mbf.onnx` |
 
-The final validated configuration uses the values shown above (see `config_final_candidate.json`).
+</details>
 
 ---
 
-## Output Directory Structure (`--out`)
+## 📁 Output Directory Structure
 
 ```
 <out>/
-├─ events.jsonl            # one JSON object per entry/exit event
-├─ events.log              # human‑readable log of pipeline steps
-├─ visitors.db             # SQLite DB with face embeddings & events
-├─ metrics.json            # performance numbers (FPS, latency, CPU, etc.)
-├─ logs/
-│   ├─ entries/YYYY-MM-DD/<face_id>_entry_<video_time>.jpg
-│   └─ exits/YYYY-MM-DD/<face_id>_exit_<video_time>.jpg
-└─ ... (any additional artefacts)
+├─ 📄 events.jsonl      # one JSON object per entry/exit event
+├─ 📄 events.log        # human-readable log of pipeline steps
+├─ 🗄️ visitors.db       # SQLite DB with face embeddings & events
+├─ 📈 metrics.json      # FPS, latency, CPU, etc.
+└─ 📂 logs/
+    ├─ entries/YYYY-MM-DD/<face_id>_entry_<video_time>.jpg
+    └─ exits/YYYY-MM-DD/<face_id>_exit_<video_time>.jpg
 ```
 
 ---
 
-## Benchmark Results
+## 🏆 Benchmark Results
 
-The validated benchmark used `video_sample1.mp4` and the final configuration.
+Validated on `video_sample1.mp4` with the final configuration.
 
-| Metric | Baseline | Final Candidate |
-|--------|----------|-----------------|
-| **Pipeline time** | 35.6 s | **9.92 s** |
-| **External wall time** | 38.4 s | **12.00 s** |
+| Metric | 🐢 Baseline | 🚀 Final Candidate |
+|:-------|:-----------:|:------------------:|
+| **Pipeline time** | 35.6 s | **9.92 s** |
+| **External wall time** | 38.4 s | **12.00 s** |
 | **Average FPS** | 6.74 | **24.20** |
-| **CPU time** | 365.4 s | **75.1 s** |
-| **Peak RSS** | 1,811 MB | **1,863 MB** |
-| **Visitors / entry / exit** | 6 / 6 / 6 | 6 / 6 / 6 |
+| **CPU time** | 365.4 s | **75.1 s** |
+| **Peak RSS** | 1,811 MB | **1,863 MB** |
+| **Visitors / Entry / Exit** | 6 / 6 / 6 | 6 / 6 / 6 |
 
-Full evaluation across the 23‑video dataset is summarized in `RESULTS.md` (overall FPS ≈ 14.7, total pipeline seconds ≈ 2,261). See `FULL_DATASET_RESULTS.md` for per‑video details.
+<p align="center">
+  <img src="https://img.shields.io/badge/3.6×_faster-FPS_6.74_→_24.20-10b981?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/CPU_time-−79%25-f59e0b?style=for-the-badge" />
+</p>
 
----
-
-## Model Licences
-
-- **`w600k_mbf.onnx`** – InsightFace pretrained model, **non‑commercial research only**. See https://github.com/deepinsight/insightface#license.
-- **`yolov8n-face.onnx`** – YOLOv8‑face by derronqi (GPL‑3.0), exported via https://github.com/hpc203/yolov8-face-landmarks-opencv-dnn.
+📚 Full 23-video evaluation: see [`RESULTS.md`](RESULTS.md) (overall FPS ≈ 14.7, total pipeline ≈ 2,261 s) and [`FULL_DATASET_RESULTS.md`](FULL_DATASET_RESULTS.md) for per-video details.
 
 ---
 
-## Known Limitations & Zero‑Event Videos
+## ⚠️ Known Limitations
 
-Two videos (`video_06` and `video_10`) produced zero events despite successful decoding. Investigation in `ZERO_EVENT_INVESTIGATION.md` shows that low‑quality, side‑facing, or partially occluded faces often fail the registration quality gate before recognition. These cases are flagged as *FAIL* in the evaluator but do not indicate a pipeline crash.
-
----
-
-## Development & Testing
-
-- **Run unit tests** (if any) via `pytest` after activating the virtual environment.
-- **End‑to‑end validation**: start both backend and frontend, submit a job through the UI, and verify that `metrics.json`, `events.jsonl`, and `visitors.db` appear in the designated output folder.
-- **Error handling**: the backend stores job states in SQLite; see `ui/backend/app/main.py` and `ui/backend/services/job_service.py` for the implementation.
+Two videos (`video_06` and `video_10`) produced **zero events** despite successful decoding. Per [`ZERO_EVENT_INVESTIGATION.md`](ZERO_EVENT_INVESTIGATION.md), low-quality, side-facing or partially occluded faces often fail the registration quality gate before recognition. These are flagged as *FAIL* in the evaluator but **do not indicate a pipeline crash**.
 
 ---
 
-## Contributing
+## 🧪 Development & Testing
 
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature/your‑idea`.
-3. Install pre‑commit hooks (optional) for linting and formatting.
-4. Submit a Pull Request with a clear description of the change and any required migrations.
+- ✅ **Unit tests:** run `pytest` after activating the virtual environment
+- 🔁 **End-to-end:** start backend + frontend, submit a job in the UI, and confirm `metrics.json`, `events.jsonl` and `visitors.db` appear in the output folder
+- 🛡️ **Error handling:** job states are stored in SQLite, see `ui/backend/app/main.py` and `ui/backend/services/job_service.py`
 
 ---
 
-## Attribution
+## 📜 Model Licences
 
-This project is a part of a hackathon run by  
-https://katomaran.com
+| Model | Licence |
+|:------|:--------|
+| `w600k_mbf.onnx` | InsightFace pretrained, **non-commercial research only**. [License](https://github.com/deepinsight/insightface#license) |
+| `yolov8n-face.onnx` | YOLOv8-face by derronqi (**GPL-3.0**), exported via [hpc203/yolov8-face-landmarks-opencv-dnn](https://github.com/hpc203/yolov8-face-landmarks-opencv-dnn) |
+
+---
+
+## 🤝 Contributing
+
+1. 🍴 Fork the repository
+2. 🌿 Create a feature branch: `git checkout -b feature/your-idea`
+3. 🧹 (Optional) Install pre-commit hooks for linting and formatting
+4. 📬 Open a Pull Request with a clear description and any required migrations
+
+---
+
+## 🙌 Attribution
+
+<p align="center">
+  This project is part of a hackathon run by<br/>
+  <a href="https://katomaran.com"><img src="https://img.shields.io/badge/Katomaran-katomaran.com-a855f7?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
+</p>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=140&color=gradient&customColorList=12,14,18,24&section=footer" width="100%"/>
+</p>
