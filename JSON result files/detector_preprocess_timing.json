@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "resize": 120,
+    "blob": 135,
+    "preprocess_total": 120,
+    "detector_ort": 120,
+    "detect_total": 120,
+    "recognizer_ort": 15
+  },
+  "seconds": {
+    "resize": 1.9512248006649315,
+    "blob": 0.6302028000354767,
+    "preprocess_total": 2.6135627997573465,
+    "detector_ort": 5.65261099813506,
+    "detect_total": 8.406179000157863,
+    "recognizer_ort": 0.2797507999930531
+  }
+}

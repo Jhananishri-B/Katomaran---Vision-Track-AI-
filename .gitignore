@@ -1,0 +1,30 @@
+# Python & environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.prof
+*.log
+.env
+
+# Models & datasets (large binary files)
+models/
+video_datasets/
+
+# Runtime outputs & storage
+out/
+ui/backend/storage/
+result files/*
+!result files/FULL_DATASET_RESULTS.md
+!result files/RESULTS.md
+
+# Frontend build & dependencies
+node_modules/
+ui/frontend/node_modules/
+ui/frontend/dist/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db

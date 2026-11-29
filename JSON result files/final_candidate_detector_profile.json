@@ -1,0 +1,19 @@
+{
+  "config": "config_final_candidate.json",
+  "detector": {
+    "calls": 120,
+    "total_s": 7.723022000864148,
+    "avg_ms": 64.3585166738679,
+    "p50_ms": 63.91014996916056,
+    "p95_ms": 78.21800006786361
+  },
+  "inference": {
+    "calls": 120,
+    "total_s": 5.85514189931564,
+    "avg_ms": 48.79284916096367,
+    "p50_ms": 47.82794998027384,
+    "p95_ms": 60.39006494684145
+  },
+  "raw_detection_calls": 120,
+  "raw_detection_sequence_sha256": "ddfed95474bbc56dc62b262b2598e277794b0683156686370b0e9d67e272b2ec"
+}
